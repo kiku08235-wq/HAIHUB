@@ -1,0 +1,75 @@
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 200, 0, 100)
+Frame.Position = UDim2.new(0.5, -100, 0.5, -50)
+Frame.BackgroundColor3 = Color3.new(1, 0, 0) -- Red color
+Frame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 20)
+Title.Text = "haidz Fly Menu"
+Title.TextColor3 = Color3.new(1, 1, 1) -- White color
+Title.Parent = Frame
+
+local FlyButton = Instance.new("TextButton")
+FlyButton.Size = UDim2.new(0.8, 0, 0, 30)
+FlyButton.Position = UDim2.new(0.1, 0, 0.3, 0)
+FlyButton.Text = "Bay"
+FlyButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+FlyButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+FlyButton.Parent = Frame
+
+local StopFlyButton = Instance.new("TextButton")
+StopFlyButton.Size = UDim2.new(0.8, 0, 0, 30)
+StopFlyButton.Position = UDim2.new(0.1, 0, 0.6, 0)
+StopFlyButton.Text = "Dừng Bay"
+StopFlyButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+StopFlyButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+StopFlyButton.Parent = Frame
+
+-- Variables
+local flying = false
+
+-- Create fly function
+local function fly()
+    flying = true
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    humanoidRootPart.Anchored = true
+    while flying do
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.W) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(0, 0, -1)
+        elseif game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.S) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(0, 0, 1)
+        end
+        
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.A) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(-1, 0, 0)
+        elseif game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.D) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(0, 0, 1)
+        end
+        
+        if game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.Space) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(0, 1, 0)
+        elseif game:GetService("UserInputService"):IsKeyDown(Enum.KeyCode.LeftShift) then
+            humanoidRootPart.CFrame = humanoidRootPart.CFrame + Vector3.new(0, -1, 0)
+        end
+        game:GetService("RunService").RenderStepped:Wait()
+    end
+end
+
+-- Create stop fly function
+local function stopFly()
+    flying = false
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    local humanoidRootPart = character:WaitForChild("HumanoidRootPart")
+    humanoidRootPart.Anchored = false
+end
+
+-- Connect button clicks
+FlyButton.MouseButton1Click:Connect(fly)
+StopFlyButton.MouseButton1Click:Connect(stopFly)
