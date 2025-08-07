@@ -1,0 +1,44 @@
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 200, 0, 200)
+Frame.Position = UDim2.new(0.5, -100, 0.5, -100)
+Frame.BackgroundColor3 = Color3.new(1, 0, 0) -- Red color
+Frame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+Title.Size = UDim2.new(1, 0, 0, 20)
+Title.Text = "Fly Menu"
+Title.TextColor3 = Color3.new(1, 1, 1) -- White color
+Title.Parent = Frame
+
+local FlyButton = Instance.new("TextButton")
+FlyButton.Size = UDim2.new(0.8, 0, 0, 30)
+FlyButton.Position = UDim2.new(0.1, 0, 0.2, 0)
+FlyButton.Text = "Enable Fly"
+FlyButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+FlyButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+FlyButton.Parent = Frame
+
+local StopFlyButton = Instance.new("TextButton")
+StopFlyButton.Size = UDim2.new(0.8, 0, 0, 30)
+StopFlyButton.Position = UDim2.new(0.1, 0, 0.5, 0)
+StopFlyButton.Text = "Disable Fly"
+StopFlyButton.TextColor3 = Color3.new(1, 1, 1) -- White color
+StopFlyButton.BackgroundColor3 = Color3.new(0.5, 0, 0) -- Dark red color
+StopFlyButton.Parent = Frame
+
+-- Create fly function
+local function fly()
+    -- Code for flying
+end
+
+-- Create stop fly function
+local function stopFly()
+    -- Code for stopping fly
+end
+
+-- Connect button clicks
+FlyButton.MouseButton1Click:Connect(fly)
+StopFlyButton.MouseButton1Click:Connect(stopFly)
